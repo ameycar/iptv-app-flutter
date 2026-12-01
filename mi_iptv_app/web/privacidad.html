@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad — Ameycar TV</title>
+  <meta name="description" content="Política de Privacidad oficial de la aplicación Ameycar TV." />
+  <style>
+    :root {
+      --bg-main: #080C14;
+      --bg-card: #0B152A;
+      --bg-section: #101B33;
+      --cyan: #00E5FF;
+      --purple: #C77DFF;
+      --gold: #FFD166;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border-glow: rgba(0, 229, 255, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(0, 229, 255, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(199, 125, 255, 0.08), transparent 40%);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(145deg, #0B152A 0%, #111F3D 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45), 0 0 25px rgba(0, 229, 255, 0.08);
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0, 229, 255, 0.12);
+      color: var(--cyan);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+    }
+
+    h1 span {
+      color: var(--cyan);
+    }
+
+    .updated {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .intro {
+      color: #CBD5E1;
+      font-size: 1rem;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    section {
+      background-color: var(--bg-section);
+      border: 1px solid rgba(0, 229, 255, 0.12);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--cyan);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: rgba(199, 125, 255, 0.16);
+      color: var(--purple);
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    li {
+      position: relative;
+      padding-left: 20px;
+      color: #CBD5E1;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
+      color: var(--cyan);
+      font-weight: bold;
+    }
+
+    strong {
+      color: #FFFFFF;
+    }
+
+    .highlight-box {
+      background: rgba(255, 209, 102, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      margin-top: 10px;
+      color: #E2E8F0;
+      font-size: 0.92rem;
+    }
+
+    a {
+      color: var(--cyan);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 26px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header, .card {
+        padding: 22px 16px;
+      }
+      section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Documento Legal Oficial</div>
+      <h1>Política de Privacidad — <span>Ameycar TV</span></h1>
+      <p class="updated">Última actualización: 1 de diciembre de 2026</p>
+    </header>
+
+    <main class="card">
+      <p class="intro">
+        <strong>Ameycar TV</strong> respeta la privacidad de sus usuarios. Esta Política de Privacidad describe qué información se recopila al utilizar la aplicación móvil y para Smart TV <strong>Ameycar TV</strong>, cómo se utiliza y qué derechos tienes sobre tus datos personales.
+      </p>
+
+      <section>
+        <h2><span class="num">1</span> Información que recopilamos</h2>
+        <p>Al registrarte o utilizar la aplicación, recopilamos únicamente los datos necesarios para el funcionamiento técnico del servicio:</p>
+        <ul>
+          <li><strong>Datos de cuenta:</strong> Nombre, apellido, nombre de usuario, correo electrónico y, de manera opcional, número o usuario de contacto para soporte técnico.</li>
+          <li><strong>Identificador del dispositivo (Hardware ID):</strong> Código técnico del equipo utilizado exclusivamente para gestionar el límite de dispositivos vinculados y proteger el acceso a tu cuenta.</li>
+          <li><strong>Preferencias y configuración local:</strong> Listas M3U añadidas por el usuario, favoritos, perfiles familiares locales, idioma y ajustes de visualización almacenados en tu dispositivo o vinculados a tu cuenta.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">2</span> Permisos del dispositivo</h2>
+        <p>La aplicación solicita únicamente los permisos necesarios para las funciones que decidas activar:</p>
+        <ul>
+          <li><strong>Micrófono (Audio):</strong> Se utiliza exclusivamente cuando activas la búsqueda por voz para convertir tu comando en texto. No grabamos ni almacenamos audio en segundo plano ni con fines publicitarios.</li>
+          <li><strong>Notificaciones:</strong> Se utilizan para enviar alertas y recordatorios de programación (EPG) configurados por el usuario.</li>
+          <li><strong>Almacenamiento local:</strong> Necesario para guardar configuraciones de la aplicación y grabaciones locales (DVR) realizadas por el usuario.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">3</span> Uso de la información</h2>
+        <p>Utilizamos la información recopilada estrictamente para:</p>
+        <ul>
+          <li>Crear, autenticar y administrar tu cuenta de usuario.</li>
+          <li>Proteger tu cuenta contra accesos no autorizados mediante la validación de dispositivos.</li>
+          <li>Brindar soporte técnico cuando el usuario lo solicita.</li>
+          <li>Recordar tus preferencias de idioma, perfiles y alertas de programación.</li>
+        </ul>
+        <div class="highlight-box">
+          No vendemos, alquilamos ni compartimos tu información personal con terceros con fines comerciales o publicitarios.
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">4</span> Servicios de terceros</h2>
+        <p>
+          Para la autenticación segura y la sincronización de cuentas, <strong>Ameycar TV</strong> utiliza infraestructura de <strong>Google Firebase</strong> (Firebase Authentication y Cloud Firestore), sujeta a las políticas de privacidad y estándares de seguridad de Google.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">5</span> Seguridad y conservación de datos</h2>
+        <p>
+          Aplicamos medidas técnicas de cifrado en tránsito (HTTPS/TLS) y control de acceso para proteger tus datos. Conservamos tu información únicamente mientras tu cuenta permanezca activa o mientras sea necesaria para ofrecerte soporte técnico.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">6</span> Eliminación de cuenta y datos</h2>
+        <p>
+          Puedes solicitar la eliminación permanente de tu cuenta y de todos los datos personales asociados en cualquier momento enviando un correo electrónico a <a href="mailto:ameycartv@gmail.com">ameycartv@gmail.com</a> con el asunto <strong>"Eliminación de cuenta"</strong>, indicando tu nombre de usuario y correo registrado. Procesaremos tu solicitud en un plazo máximo de 7 días hábiles.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">7</span> Privacidad de menores</h2>
+        <p>
+          La aplicación incluye herramientas de control parental y bloqueo horario configurables por los padres o tutores. No recopilamos intencionadamente información personal de menores de 13 años sin el consentimiento de un adulto responsable.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">8</span> Naturaleza del reproductor</h2>
+        <p>
+          <strong>Ameycar TV</strong> es exclusivamente un reproductor multimedia. La aplicación no aloja, suministra ni incluye canales, transmisiones ni listas de reproducción preinstaladas. Cada usuario es responsable del contenido M3U que decida reproducir.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">9</span> Cambios y contacto</h2>
+        <p>
+          Podemos actualizar esta Política de Privacidad para reflejar mejoras técnicas o requisitos normativos. Cualquier cambio se publicará en esta misma página con su nueva fecha de actualización.
+        </p>
+        <p>
+          <strong>Contacto del desarrollador:</strong><br />
+          Ameycar TV — <a href="mailto:ameycartv@gmail.com">ameycartv@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      © 2026 Ameycar TV. Todos los derechos reservados.
+    </footer>
+  </div>
+</body>
+</html>
