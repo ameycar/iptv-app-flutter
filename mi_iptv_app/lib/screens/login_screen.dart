@@ -20,6 +20,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
+  static const bool _isPlayStoreBuild =
+      bool.fromEnvironment('PLAY_STORE_BUILD', defaultValue: false);
+
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   final _pinController = TextEditingController();
@@ -138,26 +141,42 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(height: 20),
 
-              _buildSupportOption(
-                icon: Icons.autorenew,
-                title: 'Renovar o recuperar mi servicio',
-                subtitle: 'Si tu proveedor anterior ya no responde',
-                message: 'Hola Ameycar TV, mi proveedor original ya no me atiende y deseo renovar mi perfil directamente con ustedes.',
-              ),
-              const SizedBox(height: 10),
+              if (!_isPlayStoreBuild) ...[
+                _buildSupportOption(
+                  icon: Icons.autorenew,
+                  title: 'Renovar o recuperar mi servicio',
+                  subtitle: 'Si tu proveedor anterior ya no responde',
+                  message: 'Hola Ameycar TV, mi proveedor original ya no me atiende y deseo renovar mi perfil directamente con ustedes.',
+                ),
+                const SizedBox(height: 10),
+              ],
+
               _buildSupportOption(
                 icon: Icons.wifi_tethering_error_rounded,
                 title: 'Reportar problema de conexión',
                 subtitle: 'Fallas técnicas o cortes de señal',
                 message: 'Hola equipo, estoy experimentando fallas de conexión en mi dispositivo.',
               ),
-              const SizedBox(height: 10),
-              _buildSupportOption(
-                icon: Icons.add_to_queue,
-                title: 'Solicitar acceso nuevo',
-                subtitle: 'Quiero contratar el servicio',
-                message: 'Hola, me interesa contratar un plan para ingresar a la plataforma.',
-              ),
+
+              if (_isPlayStoreBuild) ...[
+                const SizedBox(height: 10),
+                _buildSupportOption(
+                  icon: Icons.help_outline_rounded,
+                  title: 'Asistencia técnica con mi cuenta',
+                  subtitle: 'Ayuda con configuración o recuperación de acceso',
+                  message: 'Hola equipo de soporte de Ameycar TV, necesito asistencia técnica con mi cuenta o configuración.',
+                ),
+              ],
+
+              if (!_isPlayStoreBuild) ...[
+                const SizedBox(height: 10),
+                _buildSupportOption(
+                  icon: Icons.add_to_queue,
+                  title: 'Solicitar acceso nuevo',
+                  subtitle: 'Quiero contratar el servicio',
+                  message: 'Hola, me interesa contratar un plan para ingresar a la plataforma.',
+                ),
+              ],
             ],
           ),
         );
@@ -442,7 +461,9 @@ class _LoginScreenState extends State<LoginScreen> {
           ],
         ),
         content: Text(
-          'Tu usuario es: ${user.username}\n\nPara vincular tu soporte y recibir renovaciones o recuperación de acceso, toca el botón para validar tu WhatsApp con nosotros.',
+          _isPlayStoreBuild
+              ? 'Tu usuario es: ${user.username}\n\nPara vincular tu soporte técnico o recuperación de acceso, toca el botón para validar tu WhatsApp con nosotros.'
+              : 'Tu usuario es: ${user.username}\n\nPara vincular tu soporte y recibir renovaciones o recuperación de acceso, toca el botón para validar tu WhatsApp con nosotros.',
           style: const TextStyle(color: Colors.white70, fontSize: 13),
         ),
         actions: [
@@ -1036,7 +1057,12 @@ class _LoginScreenState extends State<LoginScreen> {
                                   child: TextButton.icon(
                                     onPressed: _openSupportMenu,
                                     icon: const Icon(Icons.support_agent, size: 18),
-                                    label: const Text('¿Necesitas acceso o renovar? Contáctanos', style: TextStyle(fontSize: 12)),
+                                    label: const Text(
+                                      _isPlayStoreBuild
+                                          ? '¿Necesitas ayuda técnica? Soporte'
+                                          : '¿Necesitas acceso o renovar? Contáctanos',
+                                      style: TextStyle(fontSize: 12),
+                                    ),
                                     style: ButtonStyle(
                                       foregroundColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.focused) ? const Color(0xFF00E5FF) : Colors.white70),
                                       backgroundColor: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.focused) ? const Color(0xFF00E5FF).withOpacity(0.1) : Colors.transparent),
