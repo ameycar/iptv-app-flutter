@@ -43,10 +43,47 @@ jobs:
           storeFile=upload-keystore.jks
           EOF
 
+      - name: Prepare Ameycar TV Logos (PNG, Adaptive y Splash)
+        run: |
+          mkdir -p mi_iptv_app/assets/images
+          if [ -f "mi_iptv_app/assets/images/logo_ameycar.png" ]; then
+            SRC_LOGO="mi_iptv_app/assets/images/logo_ameycar.png"
+          elif [ -f "mi_iptv_app/assets/images/logo_ameycar.jpg" ]; then
+            SRC_LOGO="mi_iptv_app/assets/images/logo_ameycar.jpg"
+          else
+            FOUND_LOGO=$(find . -maxdepth 4 \( -iname "logo ameycar new.jpg" -o -iname "logo ameycar new.png" -o -iname "logo_ameycar.jpg" -o -iname "logo_ameycar.png" \) | head -n 1)
+            if [ -z "$FOUND_LOGO" ]; then
+              echo "ERROR: No se encontró el logo. Súbelo en mi_iptv_app/assets/images/logo_ameycar.jpg"
+              exit 1
+            fi
+            cp "$FOUND_LOGO" mi_iptv_app/assets/images/logo_ameycar.jpg
+            SRC_LOGO="mi_iptv_app/assets/images/logo_ameycar.jpg"
+          fi
+
+          if ! command -v convert >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y imagemagick
+          fi
+
+          # 1) Logo principal 1024x1024 PNG para la app y launcher clásico
+          convert "$SRC_LOGO" -resize 1024x1024^ -gravity center -extent 1024x1024 mi_iptv_app/assets/images/logo_ameycar.png
+
+          # 2) Detectar color exacto del fondo para que el ícono adaptativo no muestre bordes ni recorte las antenas
+          BG_HEX=$(convert mi_iptv_app/assets/images/logo_ameycar.png -alpha off -format "%[hex:u.p{2,2}]" info:)
+          convert mi_iptv_app/assets/images/logo_ameycar.png -resize 680x680 -background "#${BG_HEX}" -gravity center -extent 1024x1024 mi_iptv_app/assets/images/logo_ameycar_adaptive.png
+
+          # 3) Logo nativo para el splash screen (launch_background.xml)
+          mkdir -p mi_iptv_app/android/app/src/main/res/drawable
+          convert mi_iptv_app/assets/images/logo_ameycar.png -resize 360x360 mi_iptv_app/android/app/src/main/res/drawable/launch_logo.png
+
       - name: Install Dependencies
         run: |
           cd mi_iptv_app
           flutter pub get
+
+      - name: Generate Android Launcher Icons
+        run: |
+          cd mi_iptv_app
+          dart run flutter_launcher_icons
 
       - name: Build APK (Web - Con Pagos Directos)
         run: |

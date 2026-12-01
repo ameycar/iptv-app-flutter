@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart'; 
+import 'package:url_launcher/url_launcher.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
 import '../services/language_service.dart';
@@ -65,7 +65,7 @@ class _LoginScreenState extends State<LoginScreen> {
       _errorMessage = null;
     });
 
-    final isTvDevice = MediaQuery.of(context).size.width > 900; 
+    final isTvDevice = MediaQuery.of(context).size.width > 900;
     final deviceTypeName = isTvDevice ? 'Smart TV / TV Box' : 'Celular / Móvil';
 
     final res = await AuthService.login(
@@ -78,7 +78,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (res.isSuccess && res.user != null && !res.user!.isAdmin) {
       final familyId = res.user!.effectiveFamilyId;
       final canAccess = await AuthService.validateDeviceScreenLimit(familyId, deviceTypeName);
-      
+
       if (!canAccess) {
         setState(() {
           _isLoading = false;
@@ -137,7 +137,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 style: TextStyle(color: Colors.white60, fontSize: 12),
               ),
               const SizedBox(height: 20),
-              
+
               _buildSupportOption(
                 icon: Icons.autorenew,
                 title: 'Renovar o recuperar mi servicio',
@@ -169,16 +169,16 @@ class _LoginScreenState extends State<LoginScreen> {
     // CAMBIO: ElevatedButton nativo para soportar D-Pad en el menú WhatsApp
     return ElevatedButton(
       onPressed: () async {
-        Navigator.pop(context); 
-        final phoneNumber = "51905823660"; 
+        Navigator.pop(context);
+        final phoneNumber = "51905823660";
         final url = Uri.parse("whatsapp://send?phone=$phoneNumber&text=${Uri.encodeComponent(message)}");
-        
+
         try {
           if (await canLaunchUrl(url)) {
             await launchUrl(url);
           } else {
-             final webUrl = Uri.parse("https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}");
-             await launchUrl(webUrl, mode: LaunchMode.externalApplication);
+            final webUrl = Uri.parse("https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}");
+            await launchUrl(webUrl, mode: LaunchMode.externalApplication);
           }
         } catch (e) {
           debugPrint("Error al abrir WhatsApp: $e");
@@ -244,184 +244,183 @@ class _LoginScreenState extends State<LoginScreen> {
           ),
           child: SingleChildScrollView(
             child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.badge, color: Color(0xFF00E5FF), size: 40),
-              const SizedBox(height: 10),
-              const Text(
-                'Registro de Cliente',
-                style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
-              ),
-              const SizedBox(height: 6),
-              const Text(
-                'Ingresa tus datos. El sistema generará tu usuario de acceso automáticamente.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white70, fontSize: 13),
-              ),
-              const SizedBox(height: 20),
-              Row(
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: nameCtrl,
-                      style: const TextStyle(color: Colors.white),
-                      decoration: InputDecoration(
-                        labelText: 'Nombre',
-                        labelStyle: const TextStyle(color: Colors.white54),
-                        prefixIcon: const Icon(Icons.person, color: Color(0xFFC77DFF)),
-                        filled: true,
-                        fillColor: const Color(0xFF1E293B),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.badge, color: Color(0xFF00E5FF), size: 40),
+                const SizedBox(height: 10),
+                const Text(
+                  'Registro de Cliente',
+                  style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.w900),
+                ),
+                const SizedBox(height: 6),
+                const Text(
+                  'Ingresa tus datos. El sistema generará tu usuario de acceso automáticamente.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: Colors.white70, fontSize: 13),
+                ),
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: nameCtrl,
+                        style: const TextStyle(color: Colors.white),
+                        decoration: InputDecoration(
+                          labelText: 'Nombre',
+                          labelStyle: const TextStyle(color: Colors.white54),
+                          prefixIcon: const Icon(Icons.person, color: Color(0xFFC77DFF)),
+                          filled: true,
+                          fillColor: const Color(0xFF1E293B),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: TextField(
-                      controller: lastNameCtrl,
-                      style: const TextStyle(color: Colors.white),
-                      decoration: InputDecoration(
-                        labelText: 'Apellido',
-                        labelStyle: const TextStyle(color: Colors.white54),
-                        filled: true,
-                        fillColor: const Color(0xFF1E293B),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                        focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: TextField(
+                        controller: lastNameCtrl,
+                        style: const TextStyle(color: Colors.white),
+                        decoration: InputDecoration(
+                          labelText: 'Apellido',
+                          labelStyle: const TextStyle(color: Colors.white54),
+                          filled: true,
+                          fillColor: const Color(0xFF1E293B),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
+                        ),
                       ),
                     ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: emailCtrl,
+                  keyboardType: TextInputType.emailAddress,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'Correo electrónico (Obligatorio)',
+                    labelStyle: const TextStyle(color: Colors.white54),
+                    prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF00E5FF)),
+                    filled: true,
+                    fillColor: const Color(0xFF1E293B),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
                   ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: emailCtrl,
-                keyboardType: TextInputType.emailAddress,
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'Correo electrónico (Obligatorio)',
-                  labelStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF00E5FF)),
-                  filled: true,
-                  fillColor: const Color(0xFF1E293B),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
                 ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: phoneCtrl,
-                keyboardType: TextInputType.phone,
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'WhatsApp con código de país (Ej: 51999888777)',
-                  labelStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.phone_android, color: Color(0xFF25D366)),
-                  filled: true,
-                  fillColor: const Color(0xFF1E293B),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: waHandleCtrl,
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'Usuario de WhatsApp @... (Opcional)',
-                  labelStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.alternate_email, color: Color(0xFFC77DFF)),
-                  filled: true,
-                  fillColor: const Color(0xFF1E293B),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
-                ),
-              ),
-              const SizedBox(height: 12),
-              TextField(
-                controller: passCtrl,
-                obscureText: true,
-                style: const TextStyle(color: Colors.white),
-                decoration: InputDecoration(
-                  labelText: 'Crea una Contraseña (mínimo 4 dígitos)',
-                  labelStyle: const TextStyle(color: Colors.white54),
-                  prefixIcon: const Icon(Icons.lock, color: Color(0xFF00E5FF)),
-                  filled: true,
-                  fillColor: const Color(0xFF1E293B),
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
-                ),
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  style: ButtonStyle(
-                    backgroundColor: MaterialStateProperty.resolveWith((states) {
-                      if (states.contains(MaterialState.focused)) return Colors.white;
-                      return const Color(0xFF00E5FF);
-                    }),
-                    foregroundColor: MaterialStateProperty.all(Colors.black),
-                    shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                    side: MaterialStateProperty.resolveWith((states) {
-                      if (states.contains(MaterialState.focused)) return const BorderSide(color: Color(0xFF00E5FF), width: 3);
-                      return BorderSide.none;
-                    }),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: phoneCtrl,
+                  keyboardType: TextInputType.phone,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'WhatsApp con código de país (Ej: 51999888777)',
+                    labelStyle: const TextStyle(color: Colors.white54),
+                    prefixIcon: const Icon(Icons.phone_android, color: Color(0xFF25D366)),
+                    filled: true,
+                    fillColor: const Color(0xFF1E293B),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
                   ),
-                  onPressed: isRegistering
-                      ? null
-                      : () async {
-                          if (nameCtrl.text.trim().isEmpty || lastNameCtrl.text.trim().isEmpty || passCtrl.text.trim().isEmpty) return;
-                          
-                          setModalState(() => isRegistering = true);
-                          
-                          final res = await AuthService.registerUser(
-                            nameCtrl.text.trim(),
-                            lastNameCtrl.text.trim(),
-                            passCtrl.text.trim(),
-                            email: emailCtrl.text.trim(),
-                            phone: phoneCtrl.text.trim(),
-                            whatsappHandle: waHandleCtrl.text.trim(),
-                          );
-                          
-                          setModalState(() => isRegistering = false);
-                          
-                          if (mounted) {
-                            Navigator.pop(ctx);
-                            
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(res.message, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-                                backgroundColor: res.isSuccess ? const Color(0xFF00C853) : Colors.redAccent,
-                                duration: const Duration(seconds: 6),
-                              ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: waHandleCtrl,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'Usuario de WhatsApp @... (Opcional)',
+                    labelStyle: const TextStyle(color: Colors.white54),
+                    prefixIcon: const Icon(Icons.alternate_email, color: Color(0xFFC77DFF)),
+                    filled: true,
+                    fillColor: const Color(0xFF1E293B),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: passCtrl,
+                  obscureText: true,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: InputDecoration(
+                    labelText: 'Crea una Contraseña (mínimo 4 dígitos)',
+                    labelStyle: const TextStyle(color: Colors.white54),
+                    prefixIcon: const Icon(Icons.lock, color: Color(0xFF00E5FF)),
+                    filled: true,
+                    fillColor: const Color(0xFF1E293B),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                    focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Color(0xFF00E5FF), width: 2)),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton(
+                    style: ButtonStyle(
+                      backgroundColor: MaterialStateProperty.resolveWith((states) {
+                        if (states.contains(MaterialState.focused)) return Colors.white;
+                        return const Color(0xFF00E5FF);
+                      }),
+                      foregroundColor: MaterialStateProperty.all(Colors.black),
+                      shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+                      side: MaterialStateProperty.resolveWith((states) {
+                        if (states.contains(MaterialState.focused)) return const BorderSide(color: Color(0xFF00E5FF), width: 3);
+                        return BorderSide.none;
+                      }),
+                    ),
+                    onPressed: isRegistering
+                        ? null
+                        : () async {
+                            if (nameCtrl.text.trim().isEmpty || lastNameCtrl.text.trim().isEmpty || passCtrl.text.trim().isEmpty) return;
+
+                            setModalState(() => isRegistering = true);
+
+                            final res = await AuthService.registerUser(
+                              nameCtrl.text.trim(),
+                              lastNameCtrl.text.trim(),
+                              passCtrl.text.trim(),
+                              email: emailCtrl.text.trim(),
+                              phone: phoneCtrl.text.trim(),
+                              whatsappHandle: waHandleCtrl.text.trim(),
                             );
-                            
-                            if (res.isSuccess && res.user != null) {
-                              
-                              setState(() {
-                                _usernameController.text = res.user!.username;
-                                _passwordController.text = passCtrl.text.trim();
-                              });
-                              _showPostRegisterWhatsAppDialog(res.user!);
+
+                            setModalState(() => isRegistering = false);
+
+                            if (mounted) {
+                              Navigator.pop(ctx);
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(res.message, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
+                                  backgroundColor: res.isSuccess ? const Color(0xFF00C853) : Colors.redAccent,
+                                  duration: const Duration(seconds: 6),
+                                ),
+                              );
+
+                              if (res.isSuccess && res.user != null) {
+                                setState(() {
+                                  _usernameController.text = res.user!.username;
+                                  _passwordController.text = passCtrl.text.trim();
+                                });
+                                _showPostRegisterWhatsAppDialog(res.user!);
+                              }
                             }
-                          }
-                        },
-                  child: isRegistering
-                      ? const CircularProgressIndicator(color: Colors.black)
-                      : const Text('GENERAR MI ACCESO', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                          },
+                    child: isRegistering
+                        ? const CircularProgressIndicator(color: Colors.black)
+                        : const Text('GENERAR MI ACCESO', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 
-void _showPostRegisterWhatsAppDialog(UserModel user) {
+  void _showPostRegisterWhatsAppDialog(UserModel user) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -832,24 +831,42 @@ void _showPostRegisterWhatsAppDialog(UserModel user) {
                         children: [
                           const SizedBox(height: 20),
                           Container(
-                            width: 76,
-                            height: 76,
+                            width: 92,
+                            height: 92,
                             decoration: BoxDecoration(
-                              gradient: const LinearGradient(
-                                colors: [Color(0xFF00E5FF), Color(0xFF0055FF)],
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
+                              color: const Color(0xFF0B152A),
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(
+                                color: const Color(0xFF00E5FF).withOpacity(0.6),
+                                width: 1.5,
                               ),
-                              borderRadius: BorderRadius.circular(20),
                               boxShadow: [
                                 BoxShadow(
                                   color: const Color(0xFF00E5FF).withOpacity(0.35),
-                                  blurRadius: 20,
+                                  blurRadius: 22,
                                   offset: const Offset(0, 6),
                                 ),
                               ],
                             ),
-                            child: const Icon(Icons.live_tv_rounded, size: 44, color: Colors.black),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(20),
+                              child: Image.asset(
+                                'assets/images/logo_ameycar.png',
+                                fit: BoxFit.cover,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Container(
+                                    decoration: const BoxDecoration(
+                                      gradient: LinearGradient(
+                                        colors: [Color(0xFF00E5FF), Color(0xFF0055FF)],
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                      ),
+                                    ),
+                                    child: const Icon(Icons.live_tv_rounded, size: 46, color: Colors.black),
+                                  );
+                                },
+                              ),
+                            ),
                           ),
 
                           const SizedBox(height: 16),
@@ -972,7 +989,7 @@ void _showPostRegisterWhatsAppDialog(UserModel user) {
                                     shape: MaterialStateProperty.all(RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                                     backgroundColor: MaterialStateProperty.resolveWith((states) {
                                       if (states.contains(MaterialState.disabled)) return Colors.grey;
-                                      if (states.contains(MaterialState.focused)) return Colors.white; 
+                                      if (states.contains(MaterialState.focused)) return Colors.white;
                                       return const Color(0xFF00E5FF);
                                     }),
                                     foregroundColor: MaterialStateProperty.all(Colors.black),
@@ -994,9 +1011,9 @@ void _showPostRegisterWhatsAppDialog(UserModel user) {
                                           style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, letterSpacing: 1),
                                         ),
                                 ),
-                                
+
                                 const SizedBox(height: 16),
-                                
+
                                 // CAMBIO: Botón TV friendly para Crear Cuenta (Reemplazo el InkWell)
                                 OutlinedButton.icon(
                                   onPressed: _showRegisterModal,
@@ -1011,8 +1028,8 @@ void _showPostRegisterWhatsAppDialog(UserModel user) {
                                     elevation: MaterialStateProperty.resolveWith((states) => states.contains(MaterialState.focused) ? 15.0 : 0.0),
                                   ),
                                 ),
-                                
-                                const SizedBox(height: 16), 
+
+                                const SizedBox(height: 16),
 
                                 // CAMBIO: TextButton actualizado para captar Foco D-Pad
                                 Center(
