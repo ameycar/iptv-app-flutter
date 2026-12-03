@@ -429,23 +429,27 @@ class AuthService {
           return AuthResponse(status: AuthStatus.success, user: user, message: 'Bienvenido Administrador');
         }
 
-        if (user.registeredHardwareId == null || user.registeredHardwareId!.isEmpty) {
-          await FirebaseFirestore.instance.collection(_usersCollection).doc(user.id).update({
-            'registeredHardwareId': hardwareId,
-            'deviceName': user.deviceName ?? 'Dispositivo Vinculado',
-            'lastActiveAt': FieldValue.serverTimestamp(),
-          });
-          _currentUser = user.copyWith(registeredHardwareId: hardwareId);
-          _currentActiveProfile = _currentUser;
-          await _saveSession(user.id);
-          unawaited(DvrRecordingService.reloadForActiveProfile());
-          return AuthResponse(status: AuthStatus.success, user: _currentUser, message: 'Dispositivo vinculado con éxito.');
-        } else if (user.registeredHardwareId != hardwareId) {
-          return AuthResponse(
-            status: AuthStatus.hardwareMismatch,
-            user: user,
-            message: 'Tu cuenta ya está vinculada a otro dispositivo.',
-          );
+        final isDemoAccount = user.username.trim().toUpperCase() == 'DEMO';
+
+        if (!isDemoAccount) {
+          if (user.registeredHardwareId == null || user.registeredHardwareId!.isEmpty) {
+            await FirebaseFirestore.instance.collection(_usersCollection).doc(user.id).update({
+              'registeredHardwareId': hardwareId,
+              'deviceName': user.deviceName ?? 'Dispositivo Vinculado',
+              'lastActiveAt': FieldValue.serverTimestamp(),
+            });
+            _currentUser = user.copyWith(registeredHardwareId: hardwareId);
+            _currentActiveProfile = _currentUser;
+            await _saveSession(user.id);
+            unawaited(DvrRecordingService.reloadForActiveProfile());
+            return AuthResponse(status: AuthStatus.success, user: _currentUser, message: 'Dispositivo vinculado con éxito.');
+          } else if (user.registeredHardwareId != hardwareId) {
+            return AuthResponse(
+              status: AuthStatus.hardwareMismatch,
+              user: user,
+              message: 'Tu cuenta ya está vinculada a otro dispositivo.',
+            );
+          }
         }
 
         await FirebaseFirestore.instance.collection(_usersCollection).doc(user.id).update({
@@ -519,20 +523,24 @@ class AuthService {
         return AuthResponse(status: AuthStatus.success, user: user, message: 'Bienvenido Administrador');
       }
 
-      if (user.registeredHardwareId == null || user.registeredHardwareId!.isEmpty) {
-        final updatedUser = user.copyWith(registeredHardwareId: hardwareId);
-        await _saveLocalUser(updatedUser);
-        _currentUser = updatedUser;
-        _currentActiveProfile = updatedUser;
-        await _saveSession(user.id);
-        unawaited(DvrRecordingService.reloadForActiveProfile());
-        return AuthResponse(status: AuthStatus.success, user: _currentUser, message: 'Dispositivo vinculado.');
-      } else if (user.registeredHardwareId != hardwareId) {
-        return AuthResponse(
-          status: AuthStatus.hardwareMismatch,
-          user: user,
-          message: 'Esta cuenta ya está vinculada a otro dispositivo.',
-        );
+      final isDemoAccount = user.username.trim().toUpperCase() == 'DEMO';
+
+      if (!isDemoAccount) {
+        if (user.registeredHardwareId == null || user.registeredHardwareId!.isEmpty) {
+          final updatedUser = user.copyWith(registeredHardwareId: hardwareId);
+          await _saveLocalUser(updatedUser);
+          _currentUser = updatedUser;
+          _currentActiveProfile = updatedUser;
+          await _saveSession(user.id);
+          unawaited(DvrRecordingService.reloadForActiveProfile());
+          return AuthResponse(status: AuthStatus.success, user: _currentUser, message: 'Dispositivo vinculado.');
+        } else if (user.registeredHardwareId != hardwareId) {
+          return AuthResponse(
+            status: AuthStatus.hardwareMismatch,
+            user: user,
+            message: 'Esta cuenta ya está vinculada a otro dispositivo.',
+          );
+        }
       }
 
       _currentUser = user;
@@ -1225,7 +1233,7 @@ class AuthService {
           return null;
         }
 
-        if (!user.isAdmin && user.registeredHardwareId != hardwareId) {
+        if (!user.isAdmin && user.username.trim().toUpperCase() != 'DEMO' && user.registeredHardwareId != hardwareId) {
           await logout();
           return null;
         }
@@ -1251,7 +1259,7 @@ class AuthService {
           return null;
         }
 
-        if (!user.isAdmin && user.registeredHardwareId != hardwareId) {
+        if (!user.isAdmin && user.username.trim().toUpperCase() != 'DEMO' && user.registeredHardwareId != hardwareId) {
           await logout();
           return null;
         }

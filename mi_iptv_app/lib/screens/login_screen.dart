@@ -78,7 +78,13 @@ class _LoginScreenState extends State<LoginScreen> {
 
     if (!mounted) return;
 
-    if (res.isSuccess && res.user != null && !res.user!.isAdmin) {
+    final isDemoAccount =
+        res.user?.username.trim().toUpperCase() == 'DEMO';
+
+    if (res.isSuccess &&
+        res.user != null &&
+        !res.user!.isAdmin &&
+        !isDemoAccount) {
       final familyId = res.user!.effectiveFamilyId;
       final canAccess = await AuthService.validateDeviceScreenLimit(familyId, deviceTypeName);
 
