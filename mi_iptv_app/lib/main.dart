@@ -549,7 +549,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
 
     if (!kIsWeb) {
       WakelockPlus.enable();
-      _syncAutoPipState(true);
+      _syncAutoPipState(PremiumManager.isPremium);
       _pipChannel.setMethodCallHandler(_handleNativePipControl);
       DvrRecordingService.initialize();
     }
@@ -4559,7 +4559,10 @@ void _showColorBlindSelectorDialog() {
                                           duration: const Duration(seconds: 5),
                                         ),
                                       );
-                                      if (res.isSuccess) setState(() {});
+                                      if (res.isSuccess) {
+                                        _syncAutoPipState(PremiumManager.isPremium);
+                                        setState(() {});
+                                      }
                                     }
                                   },
                             style: ElevatedButton.styleFrom(
