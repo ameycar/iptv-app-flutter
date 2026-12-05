@@ -438,6 +438,20 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     });
   }
 
+  void _togglePlayPause(ChannelModel? activeChannel) {
+    final isLive = activeChannel?.isLive ?? true;
+    if (isLive) {
+      PremiumManager.runIfPremium(context, action: () {
+        setState(() {
+          _isPlayerPaused = !_isPlayerPaused;
+          if (_isPlayerPaused) _isBehindLive = true;
+        });
+      });
+    } else {
+      setState(() => _isPlayerPaused = !_isPlayerPaused);
+    }
+  }
+
   void _toggleScreenLock() {
     setState(() {
       _isScreenLocked = !_isScreenLocked;
@@ -5189,11 +5203,7 @@ void _showRequestDataUpdateDialog(UserModel user) {
                 isBehindLive: _isBehindLive,
                 isPlayingDvrRecording: _isPlayingDvrRecording,
                 dvrRecordingTitle: _activeDvrTitle,
-               onPlayPause: () {
-                  setState(() {
-                    _isPlayerPaused = !_isPlayerPaused;
-                  });
-                },
+               onPlayPause: () => _togglePlayPause(activeChannel),
                 onNext: _nextChannel,
                 onPrevious: _previousChannel,
                 onRewind15s: () => _seekRelativeSeconds(-15),
@@ -5592,11 +5602,7 @@ void _showRequestDataUpdateDialog(UserModel user) {
                   isBehindLive: _isBehindLive,
                   isPlayingDvrRecording: _isPlayingDvrRecording,
                   dvrRecordingTitle: _activeDvrTitle,
-                  onPlayPause: () {
-                  setState(() {
-                    _isPlayerPaused = !_isPlayerPaused;
-                  });
-                },
+                  onPlayPause: () => _togglePlayPause(activeChannel),
                   onNext: _nextChannel,
                   onPrevious: _previousChannel,
                   onRewind15s: () => _seekRelativeSeconds(-15),
@@ -5652,10 +5658,9 @@ void _showRequestDataUpdateDialog(UserModel user) {
                             : Colors.black54,
                         textColor: _showLiveChat ? Colors.black : Colors.white,
                         onTap: _toggleLiveChat,
-```[cite: 2, 12]
 
-Cuando termines esos 3, verifica abajo a la izquierda que los errores sigan en `0` y ya puedes confirmar y enviar los cambios.
-                      ),
+
+                     ),
                     if (_showOsd) ...[
                       const SizedBox(width: 8),
                       _buildMiniPlayerPillButton(
