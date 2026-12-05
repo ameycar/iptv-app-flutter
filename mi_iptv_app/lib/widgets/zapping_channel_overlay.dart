@@ -33,8 +33,13 @@ class ZappingChannelOverlay extends StatefulWidget {
   final VoidCallback? onClose;
   final bool isChatOpen;
   final VoidCallback? onToggleChat;
+  final Stream<Duration>? positionStream;
+  final Stream<Duration>? durationStream;
+  final Duration initialPosition;
+  final Duration initialDuration;
+  final ValueChanged<Duration>? onSeek;
 
-  const ZappingChannelOverlay({
+   const ZappingChannelOverlay({
     super.key,
     required this.channel,
     this.channelIndex = 0,
@@ -62,6 +67,11 @@ class ZappingChannelOverlay extends StatefulWidget {
     this.onClose,
     this.isChatOpen = false,
     this.onToggleChat,
+    this.positionStream,
+    this.durationStream,
+    this.initialPosition = Duration.zero,
+    this.initialDuration = Duration.zero,
+    this.onSeek,
   });
 
   @override
@@ -105,7 +115,28 @@ class _ZappingChannelOverlayState extends State<ZappingChannelOverlay>
     _pulseController.dispose();
     super.dispose();
   }
+bool get _isVodContent {
+    try {
+      if (widget.channel.isMovie == true || widget.channel.isSeries == true) {
+        return true;
+      }
+      if (widget.channel.isLive == false) {
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
 
+  String _formatDuration(Duration d) {
+    final totalSeconds = d.inSeconds < 0 ? 0 : d.inSeconds;
+    final hours = totalSeconds ~/ 3600;
+    final minutes = (totalSeconds % 3600) ~/ 60;
+    final seconds = totalSeconds % 60;
+    if (hours > 0) {
+      return '$hours:${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+    }
+    return '${minutes.toString().padLeft(2, '0')}:${seconds.toString().padLeft(2, '0')}';
+  }
   String _getChannelName() {
     try {
       if (widget.channel.name != null &&
@@ -563,20 +594,86 @@ class _ZappingChannelOverlayState extends State<ZappingChannelOverlay>
                           ),
                           const SizedBox(height: 4),
 
-                          // Barra de Progreso super delgada
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(4),
-                            child: LinearProgressIndicator(
-                              value: currentProg.progress.clamp(0.0, 1.0),
-                              backgroundColor: Colors.white12,
-                              valueColor: AlwaysStoppedAnimation<Color>(
-                                isSyncing
-                                    ? const Color(0xFFFFB703)
-                                    : const Color(0xFF00E5FF),
+                          // Barra de Progreso interactiva para Películas/Series y delgada para En Vivo
+                          if (_isVodContent && widget.onSeek != null)
+                            StreamBuilder<Duration>(
+                              stream: widget.durationStream,
+                              initialData: widget.initialDuration,
+                              builder: (context, durSnap) {
+                                final total = durSnap.data ?? Duration.zero;
+                                final maxSecs = total.inSeconds > 0
+                                    ? total.inSeconds.toDouble()
+                                    : 1.0;
+                                return StreamBuilder<Duration>(
+                                  stream: widget.positionStream,
+                                  initialData: widget.initialPosition,
+                                  builder: (context, posSnap) {
+                                    final pos = posSnap.data ?? Duration.zero;
+                                    final curSecs = pos.inSeconds
+                                        .toDouble()
+                                        .clamp(0.0, maxSecs);
+                                    return Row(
+                                      children: [
+                                        Text(
+                                          _formatDuration(pos),
+                                          style: const TextStyle(
+                                            color: Color(0xFF00E5FF),
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        Expanded(
+                                          child: SliderTheme(
+                                            data: SliderTheme.of(context).copyWith(
+                                              trackHeight: 3.5,
+                                              thumbShape: const RoundSliderThumbShape(
+                                                  enabledThumbRadius: 6),
+                                              overlayShape: const RoundSliderOverlayShape(
+                                                  overlayRadius: 12),
+                                              activeTrackColor: const Color(0xFF00E5FF),
+                                              inactiveTrackColor: Colors.white24,
+                                              thumbColor: const Color(0xFF00E5FF),
+                                            ),
+                                            child: Slider(
+                                              min: 0.0,
+                                              max: maxSecs,
+                                              value: curSecs,
+                                              onChanged: (val) {
+                                                widget.onUserInteraction?.call();
+                                                widget.onSeek!(
+                                                    Duration(seconds: val.toInt()));
+                                              },
+                                            ),
+                                          ),
+                                        ),
+                                        Text(
+                                          _formatDuration(total),
+                                          style: const TextStyle(
+                                            color: Colors.white70,
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  },
+                                );
+                              },
+                            )
+                          else
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(4),
+                              child: LinearProgressIndicator(
+                                value: currentProg.progress.clamp(0.0, 1.0),
+                                backgroundColor: Colors.white12,
+                                valueColor: AlwaysStoppedAnimation<Color>(
+                                  isSyncing
+                                      ? const Color(0xFFFFB703)
+                                      : const Color(0xFF00E5FF),
+                                ),
+                                minHeight: 2.5,
                               ),
-                              minHeight: 2.5,
                             ),
-                          ),
                           const SizedBox(height: 8),
 
                           // Fila 3: Controles Timeshift, Favoritos, Canales y Opciones
@@ -729,7 +826,7 @@ class _ZappingChannelOverlayState extends State<ZappingChannelOverlay>
                                   ),
                                   const SizedBox(width: 6),
                                 ],
-                                if (widget.onOpenEpg != null) ...[
+                                if (!_isVodContent && widget.onOpenEpg != null) ...[
                                   _buildCompactControlChip(
                                     icon: Icons.calendar_month,
                                     label: 'EPG',
@@ -788,10 +885,11 @@ class _ZappingChannelOverlayState extends State<ZappingChannelOverlay>
                                     );
                                   },
                                 ),
-                                const SizedBox(width: 6),
-                                _buildCompactControlChip(
-                                  icon: Icons.skip_previous,
-                                  label: 'CH-',
+                                if (!_isVodContent) ...[
+                                  const SizedBox(width: 6),
+                                  _buildCompactControlChip(
+                                    icon: Icons.skip_previous,
+                                    label: 'CH-',
                                   borderColor: Colors.white12,
                                   bgColor: Colors.white10,
                                   onTap: () {
@@ -816,12 +914,13 @@ class _ZappingChannelOverlayState extends State<ZappingChannelOverlay>
                                 ),
                                 const SizedBox(width: 10),
                                 Text(
-                                  'Sig: ${nextProg.title}',
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: const TextStyle(
-                                      color: Colors.white54, fontSize: 9.5),
-                                ),
+                                    'Sig: ${nextProg.title}',
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: const TextStyle(
+                                        color: Colors.white54, fontSize: 9.5),
+                                  ),
+                                ],
                               ],
                             ),
                           ),

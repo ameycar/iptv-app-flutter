@@ -41,6 +41,19 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       AuthService.currentUser?.id ??
       'perfil_principal';
 
+  bool get _isLiveContent {
+    final lowerUrl = _currentItem.url.toLowerCase().split('?').first;
+    final isVodFile = lowerUrl.endsWith('.mp4') ||
+        lowerUrl.endsWith('.mkv') ||
+        lowerUrl.endsWith('.avi') ||
+        lowerUrl.endsWith('.mov') ||
+        lowerUrl.endsWith('.webm') ||
+        lowerUrl.contains('/movie/') ||
+        lowerUrl.contains('/series/');
+    if (isVodFile) return false;
+    return _currentItem.isLive;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -126,8 +139,8 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       _chewieController = ChewieController(
         videoPlayerController: _videoPlayerController!,
         autoPlay: true,
-        isLive: _currentItem.isLive,
-        looping: !_currentItem.isLive,
+        isLive: _isLiveContent,
+        looping: !_isLiveContent,
         
         // Motor de subtítulos
         subtitleBuilder: (context, dynamic subtitle) => Container(
@@ -373,7 +386,7 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
                           : const SizedBox(),
             ),
 
-            if (widget.channels != null && widget.channels!.length > 1)
+            if (_isLiveContent && widget.channels != null && widget.channels!.length > 1)
               Positioned(
                 bottom: 24,
                 child: Container(

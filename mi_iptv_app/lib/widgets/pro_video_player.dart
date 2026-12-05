@@ -600,6 +600,15 @@ class ProVideoPlayerState extends State<ProVideoPlayer> {
   void play() => player.play();
   void pause() => player.pause();
 
+  Stream<Duration> get positionStream => player.stream.position;
+  Stream<Duration> get durationStream => player.stream.duration;
+  Duration get currentPosition => player.state.position;
+  Duration get totalDuration => player.state.duration;
+
+  void seekTo(Duration position) {
+    player.seek(position < Duration.zero ? Duration.zero : position);
+  }
+
   void seekRelative(int seconds) {
     final currentPos = player.state.position;
     final target = currentPos + Duration(seconds: seconds);

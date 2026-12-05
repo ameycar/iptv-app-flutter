@@ -5590,6 +5590,14 @@ void _showRequestDataUpdateDialog(UserModel user) {
                   onToggleRecord: () => _toggleManualDvrRecording(activeChannel),
                   onOpenEpg: () => _openEpgScheduleModal(activeChannel),
                   onToggleFullScreen: () => setState(() => _isFullScreenMode = false),
+                  positionStream: _playerKey.currentState?.positionStream,
+                  durationStream: _playerKey.currentState?.durationStream,
+                  initialPosition: _playerKey.currentState?.currentPosition ?? Duration.zero,
+                  initialDuration: _playerKey.currentState?.totalDuration ?? Duration.zero,
+                  onSeek: (pos) {
+                    _triggerOsdTimer();
+                    _playerKey.currentState?.seekTo(pos);
+                  },
                 ),
               ),
 
