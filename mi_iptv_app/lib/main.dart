@@ -432,6 +432,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   bool _showLiveChat = false;
   bool _isScreenLocked = false;
 
+  void _toggleLiveChat() {
+    PremiumManager.runIfPremium(context, action: () {
+      setState(() => _showLiveChat = !_showLiveChat);
+    });
+  }
+
   void _toggleScreenLock() {
     setState(() {
       _isScreenLocked = !_isScreenLocked;
@@ -504,9 +510,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       AuthService.currentUser?.id ??
       'default_profile';
 
-  bool get _hasPremiumFeaturesAccess {
-    return true;
-  }
+  bool get _hasPremiumFeaturesAccess => PremiumManager.isPremium;
 
   bool get _canSeePaymentBanks {
     if (kIsPlayStoreBuild) return false;
@@ -687,12 +691,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void _openRemoteControlModalScreen() {
-        Navigator.push(
-      context,
-     MaterialPageRoute(
+    PremiumManager.runIfPremium(context, action: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(
           builder: (_) => const RemoteControlScreen(),
         ),
-    );
+      );
+    });
   }
 
   Future<void> _seekRelativeSeconds(int deltaSeconds) async {
@@ -1693,6 +1699,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void _startVoiceSearch() {
+    if (!PremiumManager.isPremium) {
+      PremiumManager.runIfPremium(context, action: () {});
+      return;
+    }
     List<ChannelModel> searchPool;
     if (_selectedSection == 'Películas' && _movies.isNotEmpty) {
       searchPool = _movies;
@@ -1831,6 +1841,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     }
   }
 void _openParentalManagerDialog() async {
+    if (!PremiumManager.isPremium) {
+      PremiumManager.runIfPremium(context, action: () {});
+      return;
+    }
     final categories = _channels
         .map((c) => c.groupCategory.isEmpty ? 'General' : c.groupCategory)
         .toSet()
@@ -3971,7 +3985,7 @@ void _showColorBlindSelectorDialog() {
                         _buildSideMenuItem(Icons.picture_in_picture_alt_rounded, 'Ventana Flotante', _enterNativePiP),
                         if (!ParentalService.isChatHiddenSync())
 
-                      _buildSideMenuItem(Icons.forum_outlined, 'Chat / Emojis Vivo', () => setState(() => _showLiveChat = !_showLiveChat)),
+                      _buildSideMenuItem(Icons.forum_outlined, 'Chat / Emojis Vivo', _toggleLiveChat),
 
                       if (!ParentalService.isMenuItemHiddenSync('m3u'))
                         _buildSideMenuItem(Icons.playlist_add, 'Mis Listas (${_savedPlaylists.length}/5)', _openM3uDialog),
@@ -4366,8 +4380,7 @@ void _showColorBlindSelectorDialog() {
                     tooltip: _showLiveChat
                         ? 'Ocultar Chat en Vivo'
                         : 'Abrir Chat en Vivo',
-                    onPressed: () =>
-                        setState(() => _showLiveChat = !_showLiveChat),
+                   onPressed: _toggleLiveChat,
                   ),
 
                 IconButton(
@@ -5209,8 +5222,7 @@ void _showRequestDataUpdateDialog(UserModel user) {
                             ? const Color(0xFFFFD600)
                             : Colors.black54,
                         textColor: _showLiveChat ? Colors.black : Colors.white,
-                        onTap: () =>
-                            setState(() => _showLiveChat = !_showLiveChat),
+                        onTap: _toggleLiveChat,
                       ),
                     if (_showOsd) ...[
                       const SizedBox(width: 6),
@@ -5639,8 +5651,10 @@ void _showRequestDataUpdateDialog(UserModel user) {
                             ? const Color(0xFFFFD600)
                             : Colors.black54,
                         textColor: _showLiveChat ? Colors.black : Colors.white,
-                        onTap: () =>
-                            setState(() => _showLiveChat = !_showLiveChat),
+                        onTap: _toggleLiveChat,
+```[cite: 2, 12]
+
+Cuando termines esos 3, verifica abajo a la izquierda que los errores sigan en `0` y ya puedes confirmar y enviar los cambios.
                       ),
                     if (_showOsd) ...[
                       const SizedBox(width: 8),
